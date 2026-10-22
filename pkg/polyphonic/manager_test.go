@@ -275,4 +275,28 @@ func TestChineseConvert(t *testing.T) {
 // TestPolyphonicsCRUD tests the crud function of polyphonics
 func TestPolyphonicsCRUD(t *testing.T) {
 	t.Parallel()
+	newManager := NewManager()
+	newManager.AddPolyphonic(
+		"都会区",
+		"du hui qu",
+	)
+	newManager.AddPolyphonic(
+		"银行",
+		"yin hang",
+	)
+	deleteChinese := "银行"
+	err := newManager.DeletePolyphonic(
+		deleteChinese,
+	)
+	if err != nil {
+		t.Error(err)
+	}
+	data := newManager.GetData()
+	_, exists := data[deleteChinese]
+	if exists {
+		t.Errorf(
+			"%s is not supposed to exists after deleting",
+			deleteChinese,
+		)
+	}
 }
