@@ -12,3 +12,12 @@ func InitGSEDict(
 		paths...,
 	)
 }
+
+// InitEmbedGSEDict initialize the embed gse dict
+func InitEmbedGSEDict(
+	dictName string,
+) error {
+	return cpyconverter.InitDefaultDict(
+		dictName,
+	)
+}

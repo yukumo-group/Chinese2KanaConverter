@@ -9,6 +9,16 @@ import (
 // mapProtector protects the map when doing read/write
 var mapProtector sync.RWMutex
 
+// InitDefaultDict initializes default dictionary
+func InitDefaultDict(
+	dictName string,
+) error {
+	err := phrase.LoadGseDictEmbed(
+		dictName,
+	)
+	return err
+}
+
 // InitGSEDict inits gse dictionary
 func InitGSEDict(
 	gseDictPath ...string,
