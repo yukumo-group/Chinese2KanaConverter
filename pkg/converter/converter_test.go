@@ -37,3 +37,30 @@ func TestWithManager(t *testing.T) {
 		)
 	}
 }
+
+// TestLoadDictName tests loading of dict name
+func TestLoadDictName(t *testing.T) {
+	t.Parallel()
+	testData := "班级"
+	expectedData := "パンチー"
+	err := cpyconverter.InitDefaultDict(
+		"zh",
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	converted, err := SingleChinesePieceToKana(
+		testData,
+		false,
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if converted != expectedData {
+		t.Fatalf(
+			"expected %s, got %s",
+			expectedData,
+			converted,
+		)
+	}
+}
