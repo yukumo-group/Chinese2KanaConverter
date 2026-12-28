@@ -105,6 +105,9 @@ func (manager *Manager) SaveGSEDict() error {
 		manager.Heteronym,
 		manager.dictPath,
 	)
+	if err != nil {
+		return err
+	}
 	err = cpyconverter.InitGSEDict(
 		manager.dictPath,
 	)
