@@ -14,7 +14,8 @@ func ToPinyin(
 	useHeteronym bool,
 ) []string {
 	arg := gpy.Args{
-		Style: gpy.Normal,
+		Style:     gpy.Normal,
+		Heteronym: useHeteronym,
 	}
 	resultWithTone := phrase.Pinyin(
 		chineseText,
