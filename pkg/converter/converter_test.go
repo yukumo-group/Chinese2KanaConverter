@@ -24,7 +24,9 @@ func TestWithManager(t *testing.T) {
 	const expectedKanaRes string = "トゥーホイチュイ"
 	res, err := SingleChinesePieceToKana(
 		"都会区",
-		true,
+		&Config{
+			UseHeteronym: true,
+		},
 	)
 	if err != nil {
 		t.Error(err)
@@ -51,7 +53,9 @@ func TestLoadDictName(t *testing.T) {
 	}
 	converted, err := SingleChinesePieceToKana(
 		testData,
-		false,
+		&Config{
+			UseHeteronym: false,
+		},
 	)
 	if err != nil {
 		t.Fatal(err)

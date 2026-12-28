@@ -255,7 +255,9 @@ func TestChineseConvert(t *testing.T) {
 	}
 	result, err := converter.SingleChinesePieceToKana(
 		"都市银行",
-		true,
+		&converter.Config{
+			UseHeteronym: true,
+		},
 	)
 	if err != nil {
 		t.Error(
